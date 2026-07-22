@@ -1,0 +1,43 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python -m py_compile csv_row_realigner.py action_entrypoint.py
+
+  action-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: repair
+        uses: ./
+        with:
+          input: examples/misaligned.csv
+          output: action-output/fixed.csv
+          id-column: order_id
+          text-column: description
+          date-columns: order_date
+          report: action-output/audit.json
+      - name: Verify action outputs
+        env:
+          REPAIRED_FILE: ${{ steps.repair.outputs.output }}
+          AUDIT_FILE: ${{ steps.repair.outputs.report }}
+          REALIGNED_ROWS: ${{ steps.repair.outputs.realigned-rows }}
+        run: |
+          test -f "$REPAIRED_FILE"
+          test -f "$AUDIT_FILE"
+          test "$REALIGNED_ROWS" = "1"
+          python -c 'import json, os; assert json.load(open(os.environ["AUDIT_FILE"]))["failed_rows"] == 0'
