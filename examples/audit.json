@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "input": "/Users/zhailong/Documents/Money/csv-row-realigner/examples/misaligned.csv",
+  "output": "/Users/zhailong/Documents/Money/csv-row-realigner/examples/fixed.csv",
+  "input_records": 3,
+  "output_records": 3,
+  "unique_ids": 3,
+  "realigned_rows": 1,
+  "normalized_dates": 2,
+  "skipped_blank_rows": 1,
+  "failed_rows": 0,
+  "issues": []
+}

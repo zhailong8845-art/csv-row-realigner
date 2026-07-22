@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-row-realigner"
+version = "1.0.0"
+description = "Fail-closed repair for CSV rows shifted by unquoted delimiters"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "zhailong8845-art"}]
+
+[project.scripts]
+csv-row-realigner = "csv_row_realigner:main"
+
+[tool.setuptools]
+py-modules = ["csv_row_realigner"]
+

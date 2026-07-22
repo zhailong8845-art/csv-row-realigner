@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500">
+  <rect width="1120" height="500" rx="18" fill="#0b1020"/>
+  <circle cx="34" cy="30" r="7" fill="#ff6b6b"/><circle cx="58" cy="30" r="7" fill="#ffd166"/><circle cx="82" cy="30" r="7" fill="#72e6a5"/>
+  <text x="28" y="78" fill="#aab6d3" font-family="ui-monospace,monospace" font-size="20">$ csv-row-realigner misaligned.csv fixed.csv \</text>
+  <text x="52" y="110" fill="#aab6d3" font-family="ui-monospace,monospace" font-size="20">--id-column order_id --text-column description \</text>
+  <text x="52" y="142" fill="#aab6d3" font-family="ui-monospace,monospace" font-size="20">--date-column order_date --report audit.json</text>
+  <text x="28" y="194" fill="#79a8ff" font-family="ui-monospace,monospace" font-size="20">{</text>
+  <text x="52" y="228" fill="#f4f7ff" font-family="ui-monospace,monospace" font-size="20">"input_records": 3,</text>
+  <text x="52" y="262" fill="#72e6a5" font-family="ui-monospace,monospace" font-size="20">"output_records": 3,</text>
+  <text x="52" y="296" fill="#72e6a5" font-family="ui-monospace,monospace" font-size="20">"unique_ids": 3,</text>
+  <text x="52" y="330" fill="#ffd166" font-family="ui-monospace,monospace" font-size="20">"realigned_rows": 1,</text>
+  <text x="52" y="364" fill="#ffd166" font-family="ui-monospace,monospace" font-size="20">"normalized_dates": 2,</text>
+  <text x="52" y="398" fill="#aab6d3" font-family="ui-monospace,monospace" font-size="20">"skipped_blank_rows": 1,</text>
+  <text x="52" y="432" fill="#72e6a5" font-family="ui-monospace,monospace" font-size="20">"failed_rows": 0</text>
+  <text x="28" y="466" fill="#79a8ff" font-family="ui-monospace,monospace" font-size="20">}</text>
+</svg>
+
