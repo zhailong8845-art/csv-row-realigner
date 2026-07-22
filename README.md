@@ -47,6 +47,36 @@ python -m pip install csv_row_realigner-1.0.0-py3-none-any.whl
 csv-row-realigner --help
 ```
 
+## GitHub Action
+
+Repair an export inside CI and retain both the cleaned CSV and a machine-readable
+audit as workflow artifacts:
+
+```yaml
+- uses: zhailong8845-art/csv-row-realigner@v1
+  id: repair
+  with:
+    input: exports/orders.csv
+    output: repaired/orders.csv
+    id-column: order_id
+    text-column: description
+    date-columns: order_date,paid_at
+    report: repaired/audit.json
+
+- uses: actions/upload-artifact@v4
+  with:
+    name: repaired-orders
+    path: repaired/
+```
+
+The action fails without leaving partial output if a row is too short, an ID is
+missing or duplicated, a date is unsupported, or an output already exists.
+Set `force: true` only when replacement is intentional. Outputs include
+`output`, `report`, `realigned-rows`, and `normalized-dates`.
+
+For a one-off confidential repair with human verification, use the fixed-price
+[USD 5 CSV repair service](https://zhailong8845-art.github.io/china-ecom-csv-cleaner-product/csv-repair-service.html).
+
 ## Tests
 
 ```bash

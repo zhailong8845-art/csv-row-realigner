@@ -1,0 +1,66 @@
+name: CSV Row Realigner
+description: Repair CSV rows shifted by unquoted delimiters and emit a record-preservation audit
+author: zhailong8845-art
+branding:
+  icon: align-left
+  color: green
+
+inputs:
+  input:
+    description: Input CSV path, relative to the workspace
+    required: true
+  output:
+    description: Repaired CSV path, relative to the workspace
+    required: true
+  id-column:
+    description: Column whose values must be present and unique
+    required: true
+  text-column:
+    description: Text column that absorbs extra unquoted delimiters
+    required: true
+  date-columns:
+    description: Comma-separated date columns to normalize to YYYY-MM-DD
+    required: false
+    default: ''
+  delimiter:
+    description: Single-character CSV delimiter
+    required: false
+    default: ','
+  report:
+    description: JSON audit report path, relative to the workspace
+    required: false
+    default: csv-row-realigner-audit.json
+  force:
+    description: Replace existing output and report files
+    required: false
+    default: 'false'
+
+outputs:
+  output:
+    description: Absolute path to the repaired CSV
+    value: ${{ steps.realign.outputs.output }}
+  report:
+    description: Absolute path to the JSON audit report
+    value: ${{ steps.realign.outputs.report }}
+  realigned-rows:
+    description: Number of repaired rows
+    value: ${{ steps.realign.outputs.realigned-rows }}
+  normalized-dates:
+    description: Number of normalized date values
+    value: ${{ steps.realign.outputs.normalized-dates }}
+
+runs:
+  using: composite
+  steps:
+    - id: realign
+      shell: bash
+      env:
+        CSV_REALIGNER_INPUT: ${{ inputs.input }}
+        CSV_REALIGNER_OUTPUT: ${{ inputs.output }}
+        CSV_REALIGNER_ID_COLUMN: ${{ inputs.id-column }}
+        CSV_REALIGNER_TEXT_COLUMN: ${{ inputs.text-column }}
+        CSV_REALIGNER_DATE_COLUMNS: ${{ inputs.date-columns }}
+        CSV_REALIGNER_DELIMITER: ${{ inputs.delimiter }}
+        CSV_REALIGNER_REPORT: ${{ inputs.report }}
+        CSV_REALIGNER_FORCE: ${{ inputs.force }}
+      run: python3 "$GITHUB_ACTION_PATH/action_entrypoint.py"
