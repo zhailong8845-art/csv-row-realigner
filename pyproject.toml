@@ -16,4 +16,3 @@ csv-row-realigner = "csv_row_realigner:main"
 
 [tool.setuptools]
 py-modules = ["csv_row_realigner"]
-

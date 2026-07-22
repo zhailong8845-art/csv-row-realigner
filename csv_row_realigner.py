@@ -131,7 +131,7 @@ def repair_file(
     fd, temp_name = tempfile.mkstemp(prefix=f".{output_path.name}.", dir=output_path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8-sig", newline="") as handle:
-            csv.writer(handle, delimiter=delimiter).writerows(cleaned)
+            csv.writer(handle, delimiter=delimiter, lineterminator="\n").writerows(cleaned)
         os.replace(temp_name, output_path)
     except Exception:
         if os.path.exists(temp_name):
